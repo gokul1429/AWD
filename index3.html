@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+    }header {
+  background: #007bff;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+input, select {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  background: #ddd;
+  margin-bottom: 10px;
+}
+
+.btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.saved {
+  background: #ffc107;
+}
+
+h2 {
+  text-align: center;
+}
+
+  </style>
+</head>
+<body><header>
+  <h1>Job Portal</h1>
+</header><div class="controls">
+  <input type="text" id="search" placeholder="Search jobs...">
+  <select id="companyFilter">
+    <option value="">All Companies</option>
+  </select>
+  <select id="roleFilter">
+    <option value="">All Roles</option>
+    <option value="Developer">Developer</option>
+    <option value="Designer">Designer</option>
+  </select>
+</div><h2>Available Jobs</h2>
+<div id="jobList" class="container"></div><h2>Saved Jobs</h2>
+<div id="savedJobs" class="container"></div><script type="module">
+
+interface Job {
+  id: number;
+  title: string;
+  company: string;
+  salary: string;
+  location: string;
+  role: string;
+}
+
+const jobs: Job[] = [
+  { id: 1, title: "Frontend Developer", company: "TCS", salary: "5 LPA", location: "Chennai", role: "Developer" },
+  { id: 2, title: "UI Designer", company: "Infosys", salary: "4 LPA", location: "Bangalore", role: "Designer" },
+  { id: 3, title: "Backend Developer", company: "Wipro", salary: "6 LPA", location: "Hyderabad", role: "Developer" }
+];
+
+let saved: Job[] = [];
+
+const jobList = document.getElementById("jobList")!;
+const savedList = document.getElementById("savedJobs")!;
+const searchInput = document.getElementById("search") as HTMLInputElement;
+const companyFilter = document.getElementById("companyFilter") as HTMLSelectElement;
+const roleFilter = document.getElementById("roleFilter") as HTMLSelectElement;
+
+function renderJobs(data: Job[]) {
+  jobList.innerHTML = "";
+  data.forEach(job =>
